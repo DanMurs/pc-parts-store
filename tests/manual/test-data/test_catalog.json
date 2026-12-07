@@ -1,0 +1,73 @@
+{
+  "catalog": [
+    {
+      "product_id": 1,
+      "name": "Процессор AMD Ryzen 5 7500F",
+      "category": "CPU",
+      "price_rub": 15990,
+      "stock": 15
+    },
+    {
+      "product_id": 2,
+      "name": "Видеокарта RTX 4070 Super 12GB",
+      "category": "GPU",
+      "price_rub": 64990,
+      "stock": 1
+    },
+    {
+      "product_id": 3,
+      "name": "ОЗУ DDR5 32GB (2x16) 6000MHz",
+      "category": "RAM",
+      "price_rub": 11500,
+      "stock": 0
+    },
+    {
+      "product_id": 4,
+      "name": "Блок питания 750W Gold",
+      "category": "PSU",
+      "price_rub": 9890,
+      "stock": 6
+    }
+  ],
+  "promo_codes": [
+    {
+      "code": "PCBUILD10",
+      "discount_percent": 10,
+      "expires_offset_days": 30,
+      "applicable_categories": ["all"],
+      "min_order_rub": 10000
+    },
+    {
+      "code": "OLDCODE",
+      "discount_percent": 15,
+      "expires_offset_days": -1,
+      "applicable_categories": ["all"],
+      "min_order_rub": 0
+    },
+    {
+      "code": "GPU5",
+      "discount_percent": 5,
+      "expires_offset_days": 30,
+      "applicable_categories": ["GPU"],
+      "min_order_rub": 0
+    }
+  ],
+  "test_customers": {
+    "guest_valid": {
+      "is_authenticated": false,
+      "owner_id": "guest_sid_42",
+      "full_name": "Иванов Алексей Петрович",
+      "phone": "+7 (999) 123-45-67",
+      "email": "ivanov@example.ru",
+      "address": "г. Москва, ул. Тимирязевская, д. 49"
+    },
+    "buyer_valid": {
+      "is_authenticated": true,
+      "owner_id": 77,
+      "full_name": "Петрова Мария Сергеевна",
+      "phone": "+79990001122",
+      "email": "petrova@example.ru",
+      "address": "г. Москва, Дмитровское ш., д. 12"
+    }
+  }
+}
