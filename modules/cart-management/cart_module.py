@@ -88,13 +88,23 @@ class CartManager:
 
         # Ветвь A1 (SD-01): остаток на складе равен нулю
         if product["stock"] == 0:
+            waitlist_added = False
+            msg = "Товар временно отсутствует. Добавьте его в список ожидания."
             if subscribe_if_empty:
-                self.waitlist.append({"owner": session_or_user_id, "product_id": product_id})
+                already_exists = any(
+                    entry["owner"] == session_or_user_id and entry["product_id"] == product_id
+                    for entry in self.waitlist
+                )
+                if not already_exists:
+                    self.waitlist.append({"owner": session_or_user_id, "product_id": product_id})
+                    waitlist_added = True
+                else:
+                    msg = "Товар временно отсутствует. Вы уже подписаны на уведомление в списке ожидания."
             return {
                 "success": False,
                 "code": "OUT_OF_STOCK",
-                "message": "Товар временно отсутствует. Добавьте его в список ожидания.",
-                "waitlist_added": subscribe_if_empty,
+                "message": msg,
+                "waitlist_added": waitlist_added,
                 "cart": self.get_summary(is_authenticated, session_or_user_id),
             }
 
