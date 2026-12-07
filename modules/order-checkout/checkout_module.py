@@ -63,7 +63,8 @@ class OrderCheckoutService:
         if date.today() > promo.expires_at:
             return False, 0, f"Срок действия промокода «{norm}» истёк ({promo.expires_at})."
 
-        if email.lower() in promo.used_emails:
+        email_norm = str(email).strip().lower()
+        if email_norm in promo.used_emails:
             return False, 0, f"Промокод «{norm}» уже был использован ранее."
 
         eligible_sum = 0
@@ -103,8 +104,9 @@ class OrderCheckoutService:
             errors.append("Не заполнено обязательное поле «ФИО» (минимум 2 символа).")
         if not address:
             errors.append("Не заполнено обязательное поле «Адрес доставки».")
-        if not phone or not PHONE_RE.match(phone):
-            errors.append("Введите корректный номер телефона (10–18 символов, цифры).")
+        digits = re.sub(r"\D", "", phone)
+        if not phone or not PHONE_RE.match(phone) or not (10 <= len(digits) <= 15):
+            errors.append("Введите корректный номер телефона (10–18 символов, 10–15 цифр).")
         if not email or not EMAIL_RE.match(email):
             errors.append("Введите корректный email в формате user@domain.ru.")
         return errors
@@ -236,7 +238,7 @@ class OrderCheckoutService:
         status = "Новый" if payment_method == "cash_on_delivery" else "Оплачен"
 
         if promo_code and discount_rub > 0:
-            self.promo_codes[promo_code.strip().upper()].used_emails.add(str(customer["email"]).lower())
+            self.promo_codes[promo_code.strip().upper()].used_emails.add(str(customer["email"]).strip().lower())
 
         offer_registration = False
         if not is_authenticated:
