@@ -9,4 +9,4 @@
 | **Шаги** | 1. Оформить 1-й заказ с `email="ivanov@example.ru"` и `promo_code="PCBUILD10"`.<br>2. Повторно оформить 2-й заказ с `email=" ivanov@example.ru "` (пробелы по краям) и тем же `PCBUILD10`. |
 | **Ожидалось / получено** | **Ожидалось:** отказ повторной скидки (`discount_rub=0`).<br>**Получено:** скидка 10% (`3198` руб.) применена повторно, так как при сохранении в `used_emails` делалось `.strip().lower()`, а при проверке в `validate_promo` — только `email.lower()`. |
 | **Severity / Priority** | **Высокая / Высокий** — прямой финансовый обход ограничения одноразовых промокодов. |
-| **Статус / ответственный** | `Open` *(будет закрыт после верификации в Run 02)* / разработчик Мурзаковский Д.Р. (`@DanMurs`), прогон [yusupov-run-01.md](../test-results/yusupov-run-01.md) |
+| **Статус / ответственный** | `Closed (Verified in Run 02 on 29ace8cb5a225a036b5e0a618e9555a1b7abff7e)` / разработчик Мурзаковский Д.Р. (`@DanMurs`), ветка `fix/bug-01-02-checkout` (`9e267e3`), прогоны [yusupov-run-01.md](../test-results/yusupov-run-01.md), [yusupov-run-02.md](../test-results/yusupov-run-02.md) |

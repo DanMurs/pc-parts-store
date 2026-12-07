@@ -9,4 +9,4 @@
 | **Шаги** | 1. Дважды вызвать `CartManager.add_item(product_id=3, quantity=1, is_authenticated=True, session_or_user_id=77, subscribe_if_empty=True)` при `stock=0`.<br>2. Подсчитать записи для `(owner=77, product_id=3)` в `waitlist`. |
 | **Ожидалось / получено** | **Ожидалось:** ровно 1 запись подписки (без дублирования).<br>**Получено:** в `waitlist` добавлено 2 одинаковые записи `{"owner": 77, "product_id": 3}`. |
 | **Severity / Priority** | **Низкая / Средний** — лишнее дублирование в списке рассылки уведомлений о поступлении. |
-| **Статус / ответственный** | `Open` *(будет закрыт после верификации в Run 02)* / разработчик Юсупов А.А. (`@AidarYusupov`), прогон [murzakovskiy-run-01.md](../test-results/murzakovskiy-run-01.md) |
+| **Статус / ответственный** | `Closed (Verified in Run 02 on 29ace8cb5a225a036b5e0a618e9555a1b7abff7e)` / разработчик Юсупов А.А. (`@AidarYusupov`), ветка `fix/bug-03-cart` (`cd98338`), прогоны [murzakovskiy-run-01.md](../test-results/murzakovskiy-run-01.md), [murzakovskiy-run-02.md](../test-results/murzakovskiy-run-02.md) |
