@@ -14,4 +14,4 @@ COPY tests/manual/test-data/ ./tests/manual/test-data/
 
 USER appuser
 
-CMD ["python", "projects/src/app.py", "--demo"]
+CMD ["python", "projects/src/nonexistent_entrypoint.py"]
