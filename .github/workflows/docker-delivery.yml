@@ -1,0 +1,68 @@
+name: Docker delivery
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test in container
+        run: |
+          docker build -f Dockerfile.test -t pz9-tests:ci .
+          docker run --rm pz9-tests:ci
+      - name: Build runtime image
+        run: |
+          docker build -t pz9-app:ci \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" .
+      - name: Smoke runtime image
+        run: |
+          OUTPUT=$(docker run --rm pz9-app:ci)
+          echo "$OUTPUT"
+          echo "$OUTPUT" | grep -q "ORD-2026-1001"
+      - name: Save verified image
+        if: github.event_name == 'push'
+        run: docker save -o pz9-image.tar pz9-app:ci
+      - name: Upload verified image
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-image
+          path: pz9-image.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify-image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-image
+      - name: Load verified image
+        run: docker load -i pz9-image.tar
+      - name: Publish to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:sha-${GITHUB_SHA}"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io \
+            -u "$GITHUB_ACTOR" --password-stdin
+          docker tag pz9-app:ci "$IMAGE"
+          docker push "$IMAGE"
+          docker inspect --format='RepoDigests={{json .RepoDigests}}' "$IMAGE"
+          docker logout ghcr.io
