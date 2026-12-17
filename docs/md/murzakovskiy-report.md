@@ -11,9 +11,9 @@
 
 ## 1. Общая характеристика поставленной задачи и зона ответственности
 
-В рамках сквозной командной работы по ПЗ № 1–7 мной выполнялись архитектурное руководство проектом, проектирование пользовательской регистрации, авторизации, оформления онлайн-заказов и применения промокодов, построение диаграммы последовательностей `SD-02`, развёртывание и администрирование репозитория Git, программная реализация модуля `order-checkout` и объединяющего контроллера `PCStoreApp`, а также перекрёстное ручное тестирование модуля корзины `cart-management` и устранение дефектов `BUG-01`, `BUG-02`.
+В рамках сквозной командной работы по ПЗ № 1–9 мной выполнялись архитектурное руководство проектом, проектирование пользовательской регистрации, авторизации, оформления онлайн-заказов и применения промокодов, построение диаграммы последовательностей `SD-02`, развёртывание и администрирование репозитория Git, программная реализация модуля `order-checkout` и объединяющего контроллера `PCStoreApp`, перекрёстное ручное тестирование `cart-management`, разработка автотестов `pytest` и настройка GitHub Actions CI/CD, а также контейнеризация приложения (`Dockerfile`, `Dockerfile.test`, `docker-delivery.yml`).
 
-### Сквозная матрица личного участия по ПЗ № 1–7
+### Сквозная матрица личного участия по ПЗ № 1–9
 
 | Этап | Личный вклад и созданные артефакты | Связанные ФТ / UC | Ссылки на материалы |
 | :--- | :--- | :--- | :--- |
@@ -23,6 +23,8 @@
 | **ПЗ № 4** | Инициализация репозитория на GitHub, настройка `.gitignore`, `CONTRIBUTING.md`, перевод `source-material` в MD/DOCX, ведение общего отчёта `docs/README.md` и сборка DOCX-версий | Весь проект | [README.md](../../README.md), [CONTRIBUTING.md](../../CONTRIBUTING.md), [pz-04-report.md](pz-04-report.md) |
 | **ПЗ № 5** | Согласование техстека Python, разработка модуля `modules/order-checkout/` в отдельной ветке `feature/order-checkout`, тестирование корректных, некорректных и граничных данных | `ФТ-06`, `ФТ-07` → `UC-06`, `UC-07` → `SD-02` | Ветка `feature/order-checkout`, [pz-05-report.md](pz-05-report.md) |
 | **ПЗ № 6–7 (подготовка + тестирование)** | Слияние модулей в `main`, реализация контроллера [`projects/src/app.py`](../../projects/src/app.py); составление 8 тест-кейсов (13 запусков) для чужого модуля `cart-management`, сквозных тестов `TC-E2E-01..02`, выявление `BUG-03`; исправление `BUG-01` и `BUG-02` в `order-checkout` (`fix/bug-01-02-checkout`); проведение повторной и регрессионной проверки `Run 02` | `ФТ-05`, `ФТ-06`, `ФТ-07` → `UC-05`, `UC-06`, `UC-07` | [murzakovskiy.md](../../tests/manual/test-cases/murzakovskiy.md), [Run 01](../../tests/manual/test-results/murzakovskiy-run-01.md), [Run 02](../../tests/manual/test-results/murzakovskiy-run-02.md), [pz-07-report.md](pz-07-report.md) |
+| **ПЗ № 8 (Автотесты и CI)** | Автоматизация `TC-CART-01..08b` (`test_cart_management.py`, `conftest.py`), настройка `pytest.ini`, `requirements-dev.txt`, трёх workflow (`features.yml`, `pr.yml`, `smoke.yml`), защита `main` (`quality`) и демонстрация отказа/восстановления (`PR #5`) | `ФТ-05..07` → `UC-05..07` | [`test_cart_management.py`](../../tests/automated/test_cart_management.py), [pz-08-report.md](pz-08-report.md) |
+| **ПЗ № 9 (Docker и CD)** | Разработка `Dockerfile`, `Dockerfile.test`, `.dockerignore`, конвейера `docker-delivery.yml` (`verify-image` + `publish`), добавление `verify-image` в защиту `main`, документация `docker-architecture.md` | Весь проект (`PCStoreApp`) | [`Dockerfile`](../../Dockerfile), [`docker-delivery.yml`](../../.github/workflows/docker-delivery.yml), [pz-09-report.md](pz-09-report.md) |
 
 ---
 
@@ -165,7 +167,14 @@ deactivate Customer
 
 ---
 
-## 7. Взаимное рецензирование и выводы
+## 7. Автоматизированное тестирование, CI и контейнеризация (ПЗ № 8–9)
+
+1. **Автоматизация и CI (ПЗ № 8):** разработаны [`conftest.py`](../../tests/automated/conftest.py) и [`test_cart_management.py`](../../tests/automated/test_cart_management.py) (`12` проверок, включая `TC-CART-01` `smoke`, границы `[-2, 0, 1, 2, 9, 10, 11]` и регрессию `BUG-03`). Настроены три workflow (`.github/workflows/features.yml`, `pr.yml`, `smoke.yml`) и защита `main` с обязательным статусом `quality`. В [`PR #4`](https://github.com/DanMurs/pc-parts-store/pull/4) проверки `feature-tests` ([50184999407](https://github.com/DanMurs/pc-parts-store/actions/runs/50184999407)) и `quality` ([50185001851](https://github.com/DanMurs/pc-parts-store/actions/runs/50185001851)) завершились успешно; в [`PR #5`](https://github.com/DanMurs/pc-parts-store/pull/5) подтверждены блокировка при красном статусе ([50185212679](https://github.com/DanMurs/pc-parts-store/actions/runs/50185212679)) и восстановление после исправления ([50185306857](https://github.com/DanMurs/pc-parts-store/actions/runs/50185306857)).
+2. **Контейнеризация и доставка (ПЗ № 9):** подготовлены [`Dockerfile`](../../Dockerfile), [`Dockerfile.test`](../../Dockerfile.test), [`.dockerignore`](../../.dockerignore) и [`docker-delivery.yml`](../../.github/workflows/docker-delivery.yml) (`PR #6`, коммит `1cd0511` → `823200a`). На раннере `ubuntu-latest` (`Run 50185612045`) в контейнере прошли все `28` тестов (`28 passed`), выполнена smoke-проверка `pz9-app:ci` (`ORD-2026-1001`) и сохранён артефакт `verified-image` (ID `17175948684`, `sha256:7e06a34f4df95592dbe24c220383c3cf53912022636977c6b365ecb381ee2d43`), так как запись манифеста в GHCR отклонена реестром (`error from registry: denied`).
+
+---
+
+## 8. Взаимное рецензирование и выводы
 
 - Проведено перекрёстное рецензирование диаграммы `SD-01` (`UC-05`), модуля `cart-management` и тест-кейсов [yusupov.md](../../tests/manual/test-cases/yusupov.md) участника Юсупова А.: подтверждена воспроизводимость проверок и объективность критериев `INVALID_CUSTOMER_DATA` и повторного использования промокодов.
-- Все запланированные артефакты по ПЗ № 1–7 доведены до согласованного состояния, проверены на финальном коммите и синхронизированы между Markdown и Word.
+- Все запланированные артефакты по ПЗ № 1–9 доведены до согласованного состояния, проверены на финальном коммите и синхронизированы между Markdown и Word.

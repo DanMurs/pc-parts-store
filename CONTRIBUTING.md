@@ -45,6 +45,7 @@
    ```
 3. В описании Pull Request указать: цель изменений, связанные `ФТ` и `UC`, список затронутых файлов и способ проверки.
 4. Автор не может сам заменять чужую проверку собственной отметкой: второй участник команды рецензирует `diff` и проверяет соответствие требованиям.
+5. **Обязательные проверки CI перед слиянием в `main`:** для ветки `main` включена защита (`strict: true`, `enforce_admins: true`) с обязательными статусами `quality` (`.github/workflows/pr.yml`) и `verify-image` (`.github/workflows/docker-delivery.yml`). Слияние PR при неуспешном или ожидающем статусе проверок запрещено.
 
 ---
 
@@ -52,8 +53,8 @@
 
 - Первичным источником истины (Single Source of Truth) является **Markdown**:
   - общий отчёт: `docs/README.md` → `docs/report.docx`;
-  - отчёты по ПЗ: `docs/md/pz-01-report.md` .. `pz-05-report.md`, `pz-07-report.md` → `docs/doc/pz-01-report.docx` .. `pz-05-report.docx`, `pz-07-report.docx`;
+  - отчёты по ПЗ: `docs/md/pz-01-report.md` .. `pz-05-report.md`, `pz-07..09-report.md` → `docs/doc/pz-01-report.docx` .. `pz-05-report.docx`, `pz-07..09-report.docx`;
   - индивидуальные отчёты: `docs/md/<фамилия>-report.md` → `docs/doc/<фамилия>-report.docx`;
-  - исходные задания: `source-material/md/pz-01.md` .. `pz-05.md`, `pz-07.md` ↔ оригиналы в `source-material/docx/`.
+  - исходные задания: `source-material/md/pz-01.md` .. `pz-05.md`, `pz-07..09.md` ↔ оригиналы в `source-material/docx/`.
 - Все содержательные правки вносятся сначала в Markdown, после чего Word-версии перегенерируются и сверяются (текст, таблицы, встроенные изображения) перед сдачей работы.
 - Исходники диаграмм (`docs/draw/*.puml`) и растровые рисунки (`docs/img/*`) обновляются синхронно.

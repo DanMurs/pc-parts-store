@@ -1,4 +1,4 @@
-# Общий отчёт по проекту «Интернет-магазин комплектующих для ПК» (ПЗ № 1–7)
+# Общий отчёт по проекту «Интернет-магазин комплектующих для ПК» (ПЗ № 1–9)
 
 **Дисциплина:** Программная инженерия  
 **Группа:** ДЭ 25-24  
@@ -6,15 +6,15 @@
 **Преподаватель:** Храмов Д.Э.  
 **Репозиторий проекта:** https://github.com/DanMurs/pc-parts-store  
 
-> **Статус сводного отчёта Word (`report.docx`):** Сверена с Markdown перед сдачей (актуальна, включает ПЗ № 1–7).  
+> **Статус сводного отчёта Word (`report.docx`):** Сверена с Markdown перед сдачей (актуальна, включает ПЗ № 1–9).  
 > **Основная Word-версия общего отчёта для сдачи:** [report.docx](report.docx)  
-> **Индивидуальные отчёты участников (ПЗ № 1–7):**  
+> **Индивидуальные отчёты участников (ПЗ № 1–9):**  
 > - **Мурзаковский Даниил Романович (`@DanMurs`):** [Markdown](md/murzakovskiy-report.md) | [Word (DOCX)](doc/murzakovskiy-report.docx) *(сверен перед сдачей)*  
 > - **Юсупов Айдар Альбертович (`@AidarYusupov`):** [Markdown](md/yusupov-report.md) | [Word (DOCX)](doc/yusupov-report.docx) *(сверен перед сдачей)*
 
 ---
 
-## Прикреплённые материалы и отчёты по всем ПЗ (ПЗ № 1–7)
+## Прикреплённые материалы и отчёты по всем ПЗ (ПЗ № 1–9)
 
 Все практические задания (исходные задания кафедры и готовые отчёты команды) сведены и синхронизированы в двух форматах:
 
@@ -26,6 +26,8 @@
 | **ПЗ № 4** | Организация репозитория командного программного проекта | [pz-04-report.md](md/pz-04-report.md) | [pz-04-report.docx](doc/pz-04-report.docx) | [MD](../source-material/md/pz-04.md) · [DOCX](../source-material/docx/ПИ.%20ПЗ4.%20Репозиторий%20проекта.docx) |
 | **ПЗ № 5** | Разработка индивидуального программного модуля | [pz-05-report.md](md/pz-05-report.md) | [pz-05-report.docx](doc/pz-05-report.docx) | [MD](../source-material/md/pz-05.md) · [DOCX](../source-material/docx/ПИ_ПЗ5_Разработка_индивидуального_программного_модуля.docx) |
 | **ПЗ № 7** | Разработка тест-кейсов и ручное тестирование ПО | [pz-07-report.md](md/pz-07-report.md) | [pz-07-report.docx](doc/pz-07-report.docx) | [MD](../source-material/md/pz-07.md) · [DOCX](../source-material/docx/ПИ_ПЗ7_Тест_кейсы_и_ручное_тестирование_22_задания.docx) |
+| **ПЗ № 8** | Автоматизированное тестирование и непрерывная интеграция (CI) | [pz-08-report.md](md/pz-08-report.md) | [pz-08-report.docx](doc/pz-08-report.docx) | [MD](../source-material/md/pz-08.md) · [DOCX](../source-material/docx/ПИ_ПЗ8_Автоматизированное_тестирование_и_непрерывная_интеграция.docx) |
+| **ПЗ № 9** | Контейнеризация, доставка и развёртывание (Docker, CD) | [pz-09-report.md](md/pz-09-report.md) | [pz-09-report.docx](doc/pz-09-report.docx) | [MD](../source-material/md/pz-09.md) · [DOCX](../source-material/docx/ПИ_ПЗ9_Контейнеризация_и_доставка_Docker_CD.docx) |
 
 > **Примечание по ПЗ № 6 (пререквизит интеграции):** Отдельный файл задания ПЗ № 6 кафедрой не выдавался; предусмотренная в преамбуле ПЗ № 7 интеграция модулей `cart-management` и `order-checkout` в ветке `main` выполнена через контроллер [`projects/src/app.py`](../projects/src/app.py) (`PCStoreApp`) и описана в [`projects/docs/run-guide.md`](../projects/docs/run-guide.md) (подраздел 7.1 ниже).
 
@@ -40,8 +42,10 @@
 5. [Организация проектного репозитория Git (ПЗ № 4)](#5-организация-проектного-репозитория-git-пз--4)
 6. [Разработка индивидуальных программных модулей (ПЗ № 5)](#6-разработка-индивидуальных-программных-модулей-пз--5)
 7. [Разработка тест-кейсов и ручное тестирование (ПЗ № 7)](#7-разработка-тест-кейсов-и-ручное-тестирование-пз--7)
-8. [Сводная таблица индивидуального вклада участников (ПЗ № 1–7)](#8-сводная-таблица-индивидуального-вклада-участников-пз--17)
-9. [Общие выводы по проекту](#9-общие-выводы-по-проекту)
+8. [Автоматизированное тестирование и CI (ПЗ № 8)](#8-автоматизированное-тестирование-и-ci-пз--8)
+9. [Контейнеризация и доставка Docker / CD (ПЗ № 9)](#9-контейнеризация-и-доставка-docker--cd-пз--9)
+10. [Сводная таблица индивидуального вклада участников (ПЗ № 1–9)](#10-сводная-таблица-индивидуального-вклада-участников-пз--19)
+11. [Общие выводы по проекту](#11-общие-выводы-по-проекту)
 
 ---
 
@@ -216,15 +220,40 @@
 
 ---
 
-## 8. Сводная таблица индивидуального вклада участников (ПЗ № 1–7)
+## 8. Автоматизированное тестирование и CI (ПЗ № 8)
 
-| Участник команды | Выполненная часть работы (ПЗ № 1–7) | Размещённые и подготовленные материалы |
-| :--- | :--- | :--- |
-| **Мурзаковский Даниил Романович**<br>(`@DanMurs`) | 1. Анализ требований по регистрации, заказам, промокодам и безопасности (ПЗ № 1); предложение гибридного «теневого» профиля.<br>2. Спецификация `UC-01`, `UC-02`, `UC-03`, `UC-06`, `UC-07`, `UC-09` (ПЗ № 2).<br>3. Построение `SD-02: Оформление заказа` (`UC-06`), разбор 5 ошибок, рецензирование `SD-01` (ПЗ № 3).<br>4. Организация репозитория GitHub, `.gitignore`, `CONTRIBUTING.md`, перевод `source-material/` в MD, ведение общего отчёта и сборка DOCX-файлов (ПЗ № 4).<br>5. Разработка, тестирование и документирование модуля `order-checkout` в ветке `feature/order-checkout` (ПЗ № 5).<br>6. Интеграция модулей в `projects/src/app.py`, подготовка тестового каталога и правил сброса, перекрёстное тестирование `cart-management` (`8 TC / 13 запусков`), оформление баг-репорта `BUG-03` (`Issue #1`), ревью кейсов `yusupov.md`, исправление `BUG-01` (`Issue #2`) и `BUG-02` (`Issue #3`) в `fix/bug-01-02-checkout`, ведение `docs/md/pz-07-report.md` и обновление Word-отчётов (ПЗ № 6–7). | • `README.md`, `.gitignore`, `CONTRIBUTING.md`<br>• `source-material/md/*`, `source-material/docx/*`<br>• `docs/README.md`, `docs/report.docx`<br>• `docs/md/pz-01..05-report.md`, `docs/md/pz-07-report.md`<br>• `docs/doc/pz-01..05-report.docx`, `docs/doc/pz-07-report.docx`<br>• `docs/draw/sd_order_murzakovskiy.puml`<br>• `docs/md/murzakovskiy-report.md`, `docs/doc/murzakovskiy-report.docx`<br>• `modules/order-checkout/*`, `projects/src/app.py`, `projects/docs/run-guide.md`<br>• `tests/manual/test-data/*`, `tests/manual/test-cases/murzakovskiy.md`, `e2e.md`, `tests/manual/test-results/murzakovskiy-run-01..02.md`, `tests/manual/bug-reports/BUG-03.md` |
-| **Юсупов Айдар Альбертович**<br>(`@AidarYusupov`) | 1. Анализ требований к каталогу, фильтрации, корзине, ЛК и импорту (ПЗ № 1).<br>2. Спецификация `UC-04`, `UC-05`, `UC-08`, `UC-10`, `UC-11` с розничными ограничениями (ПЗ № 2).<br>3. Построение `SD-01: Добавление товара в корзину` (`UC-05`) и рецензирование `SD-02` со снятием резерва при отказе платежа (ПЗ № 3).<br>4. Заполнение `teams/README.md`, `modules/README.md`, проверка навигации и ссылок (ПЗ № 4).<br>5. Разработка, тестирование и документирование модуля `cart-management` в ветке `feature/cart-management` (ПЗ № 5).<br>6. Перекрёстное тестирование `order-checkout` (`8 TC / 14 запусков`), ревью кейсов `murzakovskiy.md`, совместный прогон `E2E` (`2 TC / 2 запуска`), оформление баг-репортов `BUG-01` (`Issue #2`) и `BUG-02` (`Issue #3`), исправление `BUG-03` (`Issue #1`) в `fix/bug-03-cart`, актуализация `tests/README.md`, `teams/README.md`, `modules/README.md` (ПЗ № 6–7). | • `teams/README.md`, `modules/README.md`, `tests/README.md`<br>• `docs/draw/sd_cart_yusupov.puml`<br>• `docs/img/sd_cart_yusupov.jpg`<br>• `docs/md/yusupov-report.md`, `docs/doc/yusupov-report.docx`<br>• `modules/cart-management/*`<br>• `tests/manual/test-cases/yusupov.md`, `e2e.md`<br>• `tests/manual/test-results/yusupov-run-01..02.md`, `e2e-run-01..02.md`<br>• `tests/manual/bug-reports/BUG-01.md`, `BUG-02.md` |
+Подробный отчёт с матрицей связи ручных `TC` и автотестов, а также ответами на 10 контрольных вопросов защиты вынесен в [pz-08-report.md](md/pz-08-report.md) ([Word-версия](doc/pz-08-report.docx)).
+
+- **Реализация автотестов (`pytest 9.2.0`, [`pytest.ini`](../pytest.ini), [`requirements-dev.txt`](../requirements-dev.txt)):**
+  - [`tests/automated/conftest.py`](../tests/automated/conftest.py) — фикстуры `store_app`, `cart_manager`, `checkout_service`, `valid_customer`;
+  - [`tests/automated/test_cart_management.py`](../tests/automated/test_cart_management.py) (`12` проверок, автор Мурзаковский Д.Р.) — `TC-CART-01` (`smoke`), `TC-CART-02..08b`, регрессия `BUG-03`;
+  - [`tests/automated/test_order_checkout.py`](../tests/automated/test_order_checkout.py) (`14` проверок, автор Юсупов А.А.) — `TC-ORD-01` (`smoke`), `TC-ORD-02a..08b`, регрессия `BUG-01` и `BUG-02`;
+  - [`tests/automated/test_store_integration.py`](../tests/automated/test_store_integration.py) (`2` интеграционных теста `PCStoreApp`) — `TC-E2E-01` (`integration`, `smoke`) и `TC-E2E-02` (`integration`).
+- **Локальный результат:** `python -m pytest -q` → **`28 passed`** (`3 passed` при `-m smoke`, `25 passed` при `-m "not smoke"`, `2 passed` при `-m integration`).
+- **Три режима GitHub Actions и защита `main`:** настроены [`.github/workflows/features.yml`](../.github/workflows/features.yml) (`push` в `feature/**`), [`.github/workflows/pr.yml`](../.github/workflows/pr.yml) (`pull_request` в `main`, job `quality`) и [`.github/workflows/smoke.yml`](../.github/workflows/smoke.yml) (`push` в `main`, job `smoke`). Ветка `main` защищена правилом с обязательным статусом `quality` (`strict: true`, `enforce_admins: true`).
+- **Подтверждённые прогоны:** `PR #4` (`7d23895` → `395e51f`) успешно прошёл `feature-tests` ([50184999407](https://github.com/DanMurs/pc-parts-store/actions/runs/50184999407)), `quality` ([50185001851](https://github.com/DanMurs/pc-parts-store/actions/runs/50185001851)) и `smoke` ([50185102336](https://github.com/DanMurs/pc-parts-store/actions/runs/50185102336)). Демонстрационный `PR #5` показал блокировку при красном статусе (`843ef7f`, `mergeStateStatus: BLOCKED`, [50185212679](https://github.com/DanMurs/pc-parts-store/actions/runs/50185212679)) и восстановление после исправления (`59cc7e2`, [50185306857](https://github.com/DanMurs/pc-parts-store/actions/runs/50185306857)).
 
 ---
 
-## 9. Общие выводы по проекту
+## 9. Контейнеризация и доставка Docker / CD (ПЗ № 9)
 
-За выполненный цикл работ (ПЗ № 1–7) команда довела проект **«Интернет-магазин комплектующих для ПК»** от сбора требований и UML-проектирования до интеграции программных модулей на Python в основном приложении `PCStoreApp` и систематического ручного тестирования. Сохранение строгой трассируемости (`ФТ-05–07 → UC-05–07 → SD-01–02 → код → тест-кейсы`), разделение обязанностей по перекрёстной проверке и изолированная работа в тематических ветках (`docs/pz7-test-cases`, `fix/bug-01-02-checkout`, `fix/bug-03-cart`) позволили выявить 3 реальных дефекта в `Run 01` (`26/29 Passed`), подтвердить их устранение в контрольном и регрессионном прогоне `Run 02` (`29/29 Passed`) и сформировать перечень детерминированных сценариев для автоматизации в ПЗ № 8.
+Полный отчёт по контейнеризации, ограничениям среды и ответам на 12 вопросов защиты представлен в [pz-09-report.md](md/pz-09-report.md) ([Word-версия](doc/pz-09-report.docx)) и [`projects/docs/docker-architecture.md`](../projects/docs/docker-architecture.md).
+
+- **Файлы контейнеризации:** [`Dockerfile`](../Dockerfile) (`python:3.12-slim`, непривилегированный `appuser`, `CMD ["python", "projects/src/app.py", "--demo"]`), [`Dockerfile.test`](../Dockerfile.test) (`pytest==9.2.0`, `CMD ["python", "-m", "pytest", "-q"]`) и [`.dockerignore`](../.dockerignore).
+- **Конвейер [`.github/workflows/docker-delivery.yml`](../.github/workflows/docker-delivery.yml):** job `verify-image` (добавлен в защиту `main`) собирает `pz9-tests:ci` и `pz9-app:ci`, запускает контейнерные тесты (`28 passed`) и smoke-проверку (`ORD-2026-1001`); job `publish` (`needs: verify-image`) выполняется только при `push` в `main`.
+- **Результаты и ограничения:** на локальной станции отсутствует `Docker Desktop`, поэтому сборки выполнялись на `ubuntu-latest` в GitHub Actions. На `PR #6` (`1cd0511`) `verify-image` прошёл успешно ([50185499558](https://github.com/DanMurs/pc-parts-store/actions/runs/50185499558), `publish` пропущен). На `push` в `main` (`823200a`, [50185612045](https://github.com/DanMurs/pc-parts-store/actions/runs/50185612045)) `verify-image` сохранил проверенный образ в артефакт **`verified-image`** (`ID 17175948684`, `sha256:7e06a34f4df95592dbe24c220383c3cf53912022636977c6b365ecb381ee2d43`), однако шаг `Publish to GHCR` получил `error from registry: denied` от реестра при записи манифеста. В `PR #7` подтверждены отказ при ошибке `CMD` ([50185859397](https://github.com/DanMurs/pc-parts-store/actions/runs/50185859397)) и восстановление ([50185974716](https://github.com/DanMurs/pc-parts-store/actions/runs/50185974716)).
+
+---
+
+## 10. Сводная таблица индивидуального вклада участников (ПЗ № 1–9)
+
+| Участник команды | Выполненная часть работы (ПЗ № 1–9) | Размещённые и подготовленные материалы |
+| :--- | :--- | :--- |
+| **Мурзаковский Даниил Романович**<br>(`@DanMurs`) | 1. Анализ требований по регистрации, заказам, промокодам и безопасности (ПЗ № 1); предложение гибридного «теневого» профиля.<br>2. Спецификация `UC-01`, `UC-02`, `UC-03`, `UC-06`, `UC-07`, `UC-09` (ПЗ № 2).<br>3. Построение `SD-02: Оформление заказа` (`UC-06`), разбор 5 ошибок, рецензирование `SD-01` (ПЗ № 3).<br>4. Организация репозитория GitHub, `.gitignore`, `CONTRIBUTING.md`, перевод `source-material/` в MD, ведение общего отчёта и сборка DOCX-файлов (ПЗ № 4).<br>5. Разработка, тестирование и документирование модуля `order-checkout` в ветке `feature/order-checkout` (ПЗ № 5).<br>6. Интеграция модулей в `projects/src/app.py`, подготовка тестового каталога и правил сброса, перекрёстное тестирование `cart-management` (`8 TC / 13 запусков`), оформление баг-репорта `BUG-03` (`Issue #1`), ревью кейсов `yusupov.md`, исправление `BUG-01` (`Issue #2`) и `BUG-02` (`Issue #3`) в `fix/bug-01-02-checkout`, ведение `docs/md/pz-07-report.md` и обновление Word-отчётов (ПЗ № 6–7).<br>7. Разработка автотестов `conftest.py` и `test_cart_management.py`, настройка CI (`features.yml`, `pr.yml`, `smoke.yml`), защиты `main`, демонстрация отказа/восстановления (`PR #5`), разработка `Dockerfile`, `Dockerfile.test`, `.dockerignore`, `docker-delivery.yml`, ведение отчётов ПЗ № 8–9 (ПЗ № 8–9). | • `README.md`, `.gitignore`, `CONTRIBUTING.md`, `pytest.ini`, `requirements*.txt`<br>• `source-material/md/*`, `source-material/docx/*`<br>• `docs/README.md`, `docs/report.docx`<br>• `docs/md/pz-01..05-report.md`, `pz-07..09-report.md`<br>• `docs/doc/pz-01..05-report.docx`, `pz-07..09-report.docx`<br>• `docs/draw/sd_order_murzakovskiy.puml`<br>• `docs/md/murzakovskiy-report.md`, `docs/doc/murzakovskiy-report.docx`<br>• `modules/order-checkout/*`, `projects/src/app.py`, `projects/docs/*`<br>• `tests/automated/conftest.py`, `test_cart_management.py`, `.github/workflows/*`, `Dockerfile*`, `.dockerignore` |
+| **Юсупов Айдар Альбертович**<br>(`@AidarYusupov`) | 1. Анализ требований к каталогу, фильтрации, корзине, ЛК и импорту (ПЗ № 1).<br>2. Спецификация `UC-04`, `UC-05`, `UC-08`, `UC-10`, `UC-11` с розничными ограничениями (ПЗ № 2).<br>3. Построение `SD-01: Добавление товара в корзину` (`UC-05`) и рецензирование `SD-02` со снятием резерва при отказе платежа (ПЗ № 3).<br>4. Заполнение `teams/README.md`, `modules/README.md`, проверка навигации и ссылок (ПЗ № 4).<br>5. Разработка, тестирование и документирование модуля `cart-management` в ветке `feature/cart-management` (ПЗ № 5).<br>6. Перекрёстное тестирование `order-checkout` (`8 TC / 14 запусков`), ревью кейсов `murzakovskiy.md`, совместный прогон `E2E` (`2 TC / 2 запуска`), оформление баг-репортов `BUG-01` (`Issue #2`) и `BUG-02` (`Issue #3`), исправление `BUG-03` (`Issue #1`) в `fix/bug-03-cart`, актуализация `tests/README.md`, `teams/README.md`, `modules/README.md` (ПЗ № 6–7).<br>7. Автоматизация `test_order_checkout.py` (`14` проверок) и интеграционных тестов `test_store_integration.py` (`TC-E2E-01..02`), проверка сценария отказа и восстановления Docker-сборки (`PR #7`), рецензирование CI/Docker-конфигураций и актуализация документации запуска (ПЗ № 8–9). | • `teams/README.md`, `modules/README.md`, `tests/README.md`<br>• `docs/draw/sd_cart_yusupov.puml`, `docs/img/sd_cart_yusupov.jpg`<br>• `docs/md/yusupov-report.md`, `docs/doc/yusupov-report.docx`<br>• `modules/cart-management/*`<br>• `tests/manual/test-cases/yusupov.md`, `e2e.md`, `tests/manual/bug-reports/BUG-01.md`, `BUG-02.md`<br>• `tests/automated/test_order_checkout.py`, `test_store_integration.py` |
+
+---
+
+## 11. Общие выводы по проекту
+
+За полный цикл работ (ПЗ № 1–9) команда довела учебную платформу **«Интернет-магазин комплектующих для ПК»** от сбора требований и UML-моделирования до модульной реализации на Python, систематического ручного тестирования (`29/29 Passed` в `Run 02`), автоматизированного тестирования на `pytest` (`28 passed`), непрерывной интеграции в GitHub Actions с защитой ветки `main` (`quality` и `verify-image`) и контейнеризации (`Dockerfile`, `Dockerfile.test`) с верифицированным артефактом доставки `verified-image`. Все ключевые проектные артефакты прослеживаются по истории Git и синхронизированы в форматах Markdown и Word.
