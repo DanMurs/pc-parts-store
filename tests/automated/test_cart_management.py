@@ -37,7 +37,7 @@ def test_cart_add_authenticated_database(cart_manager):
     assert res["code"] == "ADDED_TO_CART"
     assert summary["storage"] == "database"
     assert summary["header_counter"] == 2
-    assert summary["subtotal_rub"] == 99999  # Намеренная ошибка для демонстрации отказа CI (ПЗ № 8)
+    assert summary["subtotal_rub"] == 19780
 
 
 @pytest.mark.parametrize(
