@@ -218,6 +218,8 @@
 
 **Кандидаты на автоматизацию в ПЗ № 8:** детерминированные граничные проверки корзины (`TC-CART-03a/b/c`, `TC-CART-04a/b/c`, `TC-CART-05`, `TC-CART-08a/b`), регрессионная защита по исправленным дефектам (`TC-ORD-03b`, `TC-ORD-07`, `TC-CART-06`) и сквозные интеграционные сценарии (`TC-E2E-01`, `TC-E2E-02`).
 
+![Закрытые GitHub Issues #1–#3 по дефектам BUG-01..03](img/pz7_github_issues.png)
+
 ---
 
 ## 8. Автоматизированное тестирование и CI (ПЗ № 8)
@@ -233,6 +235,8 @@
 - **Три режима GitHub Actions и защита `main`:** настроены [`.github/workflows/features.yml`](../.github/workflows/features.yml) (`push` в `feature/**`), [`.github/workflows/pr.yml`](../.github/workflows/pr.yml) (`pull_request` в `main`, job `quality`) и [`.github/workflows/smoke.yml`](../.github/workflows/smoke.yml) (`push` в `main`, job `smoke`). Ветка `main` защищена правилом с обязательным статусом `quality` (`strict: true`, `enforce_admins: true`).
 - **Подтверждённые прогоны:** `PR #4` (`7d23895` → `395e51f`) успешно прошёл `feature-tests` ([50184999407](https://github.com/DanMurs/pc-parts-store/actions/runs/50184999407)), `quality` ([50185001851](https://github.com/DanMurs/pc-parts-store/actions/runs/50185001851)) и `smoke` ([50185102336](https://github.com/DanMurs/pc-parts-store/actions/runs/50185102336)). Демонстрационный `PR #5` показал блокировку при красном статусе (`843ef7f`, `mergeStateStatus: BLOCKED`, [50185212679](https://github.com/DanMurs/pc-parts-store/actions/runs/50185212679)) и восстановление после исправления (`59cc7e2`, [50185306857](https://github.com/DanMurs/pc-parts-store/actions/runs/50185306857)).
 
+![Запуски GitHub Actions (Feature tests, PR quality, Smoke main, Docker delivery)](img/pz8_github_actions.png)
+
 ---
 
 ## 9. Контейнеризация и доставка Docker / CD (ПЗ № 9)
@@ -242,6 +246,8 @@
 - **Файлы контейнеризации:** [`Dockerfile`](../Dockerfile) (`python:3.12-slim`, непривилегированный `appuser`, `CMD ["python", "projects/src/app.py", "--demo"]`), [`Dockerfile.test`](../Dockerfile.test) (`pytest==9.2.0`, `CMD ["python", "-m", "pytest", "-q"]`) и [`.dockerignore`](../.dockerignore).
 - **Конвейер [`.github/workflows/docker-delivery.yml`](../.github/workflows/docker-delivery.yml):** job `verify-image` (добавлен в защиту `main`) собирает `pz9-tests:ci` и `pz9-app:ci`, запускает контейнерные тесты (`28 passed`) и smoke-проверку (`ORD-2026-1001`); job `publish` (`needs: verify-image`) выполняется только при `push` в `main`.
 - **Результаты и ограничения:** на локальной станции отсутствует `Docker Desktop`, поэтому сборки выполнялись на `ubuntu-latest` в GitHub Actions. На `PR #6` (`1cd0511`) `verify-image` прошёл успешно ([50185499558](https://github.com/DanMurs/pc-parts-store/actions/runs/50185499558), `publish` пропущен). На `push` в `main` (`823200a`, [50185612045](https://github.com/DanMurs/pc-parts-store/actions/runs/50185612045)) `verify-image` сохранил проверенный образ в артефакт **`verified-image`** (`ID 17175948684`, `sha256:7e06a34f4df95592dbe24c220383c3cf53912022636977c6b365ecb381ee2d43`), однако шаг `Publish to GHCR` получил `error from registry: denied` от реестра при записи манифеста. В `PR #7` подтверждены отказ при ошибке `CMD` ([50185859397](https://github.com/DanMurs/pc-parts-store/actions/runs/50185859397)) и восстановление ([50185974716](https://github.com/DanMurs/pc-parts-store/actions/runs/50185974716)).
+
+![Прогон Docker delivery (Run 50185612045)](img/pz9_docker_delivery_run.png)
 
 ---
 
