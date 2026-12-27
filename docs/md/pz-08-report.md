@@ -65,6 +65,10 @@
 | PR в `main`: намеренный отказ | `843ef7f` / [PR #5](https://github.com/DanMurs/pc-parts-store/pull/5) / [Run 50185212679](https://github.com/DanMurs/pc-parts-store/actions/runs/50185212679) | `Failure` (`subtotal_rub == 99999` вместо `19780`); слияние заблокировано (`mergeStateStatus: BLOCKED`); также упал `feature-tests` ([Run 50185201428](https://github.com/DanMurs/pc-parts-store/actions/runs/50185201428)) |
 | PR в `main`: повторный запуск | `59cc7e2` / [PR #5](https://github.com/DanMurs/pc-parts-store/pull/5) / [Run 50185306857](https://github.com/DanMurs/pc-parts-store/actions/runs/50185306857) | `Success` (`quality`, 9s; `mergeStateStatus: CLEAN`; PR #5 закрыт без слияния) |
 
+![Локальный запуск pytest (28 passed и 3 smoke)](../img/pz8_pytest_cli.png)
+
+![Запуски GitHub Actions (Feature tests, PR quality, Smoke main, Docker delivery)](../img/pz8_github_actions.png)
+
 ---
 
 ## 5. Индивидуальный вклад участников (ПЗ № 8)
