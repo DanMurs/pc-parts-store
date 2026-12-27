@@ -113,6 +113,13 @@ class PCStoreApp:
             for pid, item in sorted(self.checkout_service.catalog.items())
         ]
 
+    def find_product(self, product_id: int) -> dict[str, Any] | None:
+        """Безопасный поиск товара по ID; возвращает None, если товар не найден."""
+        for row in self.list_catalog():
+            if row["product_id"] == product_id:
+                return row
+        return None
+
     def add_to_cart(
         self,
         product_id: int,
@@ -199,7 +206,7 @@ def run_cli() -> None:
     is_auth = False
     owner_id: str | int = "guest_sid_42"
 
-    print("=== Интернет-магазин комплектующих для ПК (PCStoreApp CLI) ===")
+    print("=== Каталог и корзина интернет-магазина ПК (PCStoreApp CLI) ===")
     while True:
         role_label = f"Покупатель ID={owner_id}" if is_auth else f"Гость ({owner_id})"
         print(f"\nТекущая сессия: {role_label}")
