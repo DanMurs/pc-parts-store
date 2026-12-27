@@ -25,11 +25,12 @@
 | **ПЗ № 3** | UML диаграммы вариантов использования и последовательностей | [pz-03-report.md](md/pz-03-report.md) | [pz-03-report.docx](doc/pz-03-report.docx) | [MD](../source-material/md/pz-03.md) · [DOCX](../source-material/docx/ПИ.%20ПЗ3.docx) |
 | **ПЗ № 4** | Организация репозитория командного программного проекта | [pz-04-report.md](md/pz-04-report.md) | [pz-04-report.docx](doc/pz-04-report.docx) | [MD](../source-material/md/pz-04.md) · [DOCX](../source-material/docx/ПИ.%20ПЗ4.%20Репозиторий%20проекта.docx) |
 | **ПЗ № 5** | Разработка индивидуального программного модуля | [pz-05-report.md](md/pz-05-report.md) | [pz-05-report.docx](doc/pz-05-report.docx) | [MD](../source-material/md/pz-05.md) · [DOCX](../source-material/docx/ПИ_ПЗ5_Разработка_индивидуального_программного_модуля.docx) |
+| **ПЗ № 6** | Интеграция модулей и совместная разработка общего модуля | [pz-06-report.md](md/pz-06-report.md) | [pz-06-report.docx](doc/pz-06-report.docx) | [MD](../source-material/md/pz-06.md) |
 | **ПЗ № 7** | Разработка тест-кейсов и ручное тестирование ПО | [pz-07-report.md](md/pz-07-report.md) | [pz-07-report.docx](doc/pz-07-report.docx) | [MD](../source-material/md/pz-07.md) · [DOCX](../source-material/docx/ПИ_ПЗ7_Тест_кейсы_и_ручное_тестирование_22_задания.docx) |
 | **ПЗ № 8** | Автоматизированное тестирование и непрерывная интеграция (CI) | [pz-08-report.md](md/pz-08-report.md) | [pz-08-report.docx](doc/pz-08-report.docx) | [MD](../source-material/md/pz-08.md) · [DOCX](../source-material/docx/ПИ_ПЗ8_Автоматизированное_тестирование_и_непрерывная_интеграция.docx) |
 | **ПЗ № 9** | Контейнеризация, доставка и развёртывание (Docker, CD) | [pz-09-report.md](md/pz-09-report.md) | [pz-09-report.docx](doc/pz-09-report.docx) | [MD](../source-material/md/pz-09.md) · [DOCX](../source-material/docx/ПИ_ПЗ9_Контейнеризация_и_доставка_Docker_CD.docx) |
 
-> **Примечание по ПЗ № 6 (пререквизит интеграции):** Отдельный файл задания ПЗ № 6 кафедрой не выдавался; предусмотренная в преамбуле ПЗ № 7 интеграция модулей `cart-management` и `order-checkout` в ветке `main` выполнена через контроллер [`projects/src/app.py`](../projects/src/app.py) (`PCStoreApp`) и описана в [`projects/docs/run-guide.md`](../projects/docs/run-guide.md) (подраздел 7.1 ниже).
+> **Примечание по ПЗ № 6:** интеграция модулей `cart-management` и `order-checkout`, проверка совместимости ([`interfaces.md`](../projects/docs/interfaces.md)) и совместная разработка контроллера [`projects/src/app.py`](../projects/src/app.py) через ветку `integration/pz6` подробно описаны в [pz-06-report.md](md/pz-06-report.md) и подразделе 6.3.
 
 ---
 
@@ -173,6 +174,15 @@
 | :--- | :--- | :--- | :--- |
 | **`order-checkout`** | Проверено (`python main.py --check` и интерактивный CLI) | Заказ с промокодом + теневой профиль; граничный остаток 1 шт. + отказ банка со снятием резерва; дефицит остатка `A1`; невалидный email/телефон | На этапе ПЗ № 5 изолирована в `feature/order-checkout`; перед ПЗ № 7 слита в `main` (`--no-ff`, ветка сохранена) |
 | **`cart-management`** | Проверено (`python main.py --check` и интерактивный CLI) | Гость в `cookie`; граничное добавление ровно 10 шт.; блокировка 11-й единицы (`A2`); нулевой остаток + waitlist (`A1`); отрицательное число `-2`; Покупатель в `database` | На этапе ПЗ № 5 изолирована в `feature/cart-management`; перед ПЗ № 7 слита в `main` (`--no-ff`, ветка сохранена) |
+
+### 6.3. Интеграция модулей и совместная разработка общего контроллера (ПЗ № 6)
+
+Полный отчёт по ПЗ № 6 с таблицами проверок, разбором совместимости и ответами на 5 контрольных вопросов оформлен в [pz-06-report.md](md/pz-06-report.md) ([Word-версия](doc/pz-06-report.docx)) и [`projects/docs/interfaces.md`](../projects/docs/interfaces.md).
+
+- **Интеграционная ветка и совместная разработка `projects/src/app.py`:** от `integration/pz6` (`6a0c5d2`) созданы ветки `feature/pz6-murzakovskiy` (`34f6ad5`, добавлен `get_orders_summary()`, [PR #10](https://github.com/DanMurs/pc-parts-store/pull/10)) и `feature/pz6-yusupov` (`1f8c434`, добавлен `find_product(product_id)`, [PR #11](https://github.com/DanMurs/pc-parts-store/pull/11)).
+- **Разрешение текстового конфликта:** после слияния `PR #10` в `integration/pz6` (`bb1153e`) объединение с `feature/pz6-yusupov` вызвало конфликт на строке заголовка `run_cli()`; конфликт устранён (`721d259`) с сохранением обеих функций и проверкой `python projects/src/app.py --demo` + `pytest` (`28 passed`).
+
+![Граф слияний integration/pz6 и проверка интегрированного приложения PCStoreApp](img/pz6_integration_cli.png)
 
 ---
 
